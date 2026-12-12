@@ -1567,10 +1567,9 @@ body{font-family:var(--sans);color:var(--parch);user-select:none;-webkit-user-se
         var py0 = L.appSmith.y - 2;
         // 등불 빛
         x.save(); x.globalCompositeOperation = "lighter";
-        var lg = x.createRadialGradient(L.appSmith.x, py0 - hh * 0.5, 4, L.appSmith.x, py0 - hh * 0.5, hh * 1.5);
-        lg.addColorStop(0, "rgba(255,180,90,0.16)"); lg.addColorStop(1, "rgba(255,120,40,0)");
-        x.fillStyle = lg;
-        x.beginPath(); x.arc(L.appSmith.x, py0 - hh * 0.5, hh * 1.5, 0, 6.2832); x.fill();
+        x.globalAlpha = 0.07;
+        x.fillStyle = "#ffb45a";
+        x.beginPath(); x.arc(L.appSmith.x, py0 - hh * 0.5, hh * 1.15, 0, 6.2832); x.fill();
         x.restore();
         x.save();
         x.fillStyle = "rgba(0,0,0,0.38)";
@@ -1642,18 +1641,14 @@ body{font-family:var(--sans);color:var(--parch);user-select:none;-webkit-user-se
       }
       // 부채질 바람 — 화로 쪽으로 불티가 흐른다
       x.save(); x.globalCompositeOperation = "lighter";
-      x.globalAlpha = 0.10 + 0.10 * Math.abs(pump);
-      var bg = x.createRadialGradient(L.appDok.x + hd * 0.5, L.appDok.y - hd * 0.45, 2,
-        L.appDok.x + hd * 0.5, L.appDok.y - hd * 0.45, hd * 0.9);
-      bg.addColorStop(0, "rgba(255,180,90,0.9)"); bg.addColorStop(1, "rgba(255,120,40,0)");
-      x.fillStyle = bg;
-      x.beginPath(); x.arc(L.appDok.x + hd * 0.5, L.appDok.y - hd * 0.45, hd * 0.9, 0, 6.2832); x.fill();
+      x.globalAlpha = 0.05 + 0.05 * Math.abs(pump);
+      x.fillStyle = "#ffb45a";
+      x.beginPath(); x.arc(L.appDok.x + hd * 0.5, L.appDok.y - hd * 0.45, hd * 0.62, 0, 6.2832); x.fill();
       x.restore();
       pips(L.appDok.x, L.appDok.y - hd - 4, g.HA.appLv("dokkaebi"));
     }
 
-    // ---- 점원: 손님을 맞으면 허리를 숙이고, 팔면 손을 든다 ----
-    if (cl && L.land) drawClerk(x, cl);
+    // ---- 점원은 drawClerk에서 따로 그린다 (가로: 카운터 뒤, 세로: 카운터 앞) ----
   }
 
   // 점원 — 가로에서는 카운터 뒤 오른쪽, 세로에서는 카운터 왼쪽 앞
