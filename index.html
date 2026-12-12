@@ -892,7 +892,7 @@ body{font-family:var(--sans);color:var(--parch);user-select:none;-webkit-user-se
     x.restore();
     for (var i = 0; i < n; i++) {
       var bp = bps[(i * 2 + 1) % bps.length];
-      var im = tinted(bp.sprite, g.HA.oreById(S.ore).tint, false) || IMG[bp.sprite];
+      var im = IMG[bp.sprite];
       if (!im) continue;
       if (im.complete === false) continue;
       var ww = (w * 0.92) / n;
